@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { Card } from "./_components/Card";
-import { AnimatePresence, motion } from "motion/react";
 
 export type Cardtype = {
   name: string;
@@ -37,18 +36,10 @@ export default function Home() {
   return (
     <>
       <div className=" flex flex-col gap-2 p-20">
-        <AnimatePresence mode="wait">
-          <motion.div
-            initial={{ y: 100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -100, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <div className=" bg-gray-100 text-black w-fit rounded-md p-3 items-center">
-              <Card card={mockData[currentIndex]} />
-            </div>
-          </motion.div>
-        </AnimatePresence>
+        <div className=" bg-gray-100 text-black w-fit rounded-md p-3 items-center">
+          <Card card={mockData[currentIndex]} />
+        </div>
+
         <div className="flex gap-3">
           {currentIndex == 0 ? null : (
             <button
